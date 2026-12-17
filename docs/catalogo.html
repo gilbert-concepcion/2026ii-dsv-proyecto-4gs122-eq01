@@ -1,10 +1,13 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; base-uri 'self'; form-action 'self'">
-  <meta name="description" content="Información general y reglamento del servicio de préstamo bibliotecario a domicilio de la Universidad Tecnológica de Panamá.">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; img-src 'self'; style-src 'self'; base-uri 'self'; form-action 'self'">
+  <meta name="description"
+    content="Información general y reglamento del servicio de préstamo bibliotecario a domicilio de la Universidad Tecnológica de Panamá.">
   <meta name="author" content="Equipo 01 - Grupo 4GS122">
   <title>Préstamo a domicilio | Biblioteca Universitaria</title>
   <link rel="icon" href="assets/img/logo-biblioteca.svg" type="image/svg+xml">
@@ -17,6 +20,7 @@
   <script src="assets/js/catalogo.js" defer></script>
   <script src="assets/js/prestamos.js" defer></script>
 </head>
+
 <body id="inicio">
   <a href="#contenido">Saltar al contenido</a>
 
@@ -42,10 +46,12 @@
   </nav>
 
   <main id="contenido">
-    <p>El ejemplar e.1 de cada título se consulta en sala. Los demás se prestan a domicilio mientras estén disponibles.</p>
+    <p>El ejemplar e.1 de cada título se consulta en sala. Los demás se prestan a domicilio mientras estén disponibles.
+    </p>
 
     <section id="catalogo">
       <h2>Colección General</h2>
+      <p id="fecha-catalogo"></p>
       <p id="estado-catalogo" class="estado" role="status"></p>
 
       <div tabindex="0" role="region" aria-labelledby="cap-catalogo">
@@ -105,7 +111,8 @@
         </table>
       </div>
 
-      <p id="nota-prestamos">Cada préstamo se renueva hasta tres veces, siempre que la cuenta no tenga adeudos ni multas. El segundo ya no admite más renovaciones.</p>
+      <p id="nota-prestamos">Cada préstamo se renueva hasta tres veces, siempre que la cuenta no tenga adeudos ni
+        multas. El segundo ya no admite más renovaciones.</p>
       <p id="aviso-renovacion" class="aviso" aria-live="polite"></p>
     </section>
   </main>
@@ -118,7 +125,9 @@
     </address>
     <p>Última actualización: <time datetime="2026-11-21">21 de noviembre de 2026</time>.</p>
     <p><a href="#inicio">Volver arriba</a></p>
-    <p>Proyecto académico del curso Desarrollo de Software V, Universidad Tecnológica de Panamá, Centro Regional de Veraguas. El catálogo, los préstamos y los datos de contacto son ficticios.</p>
+    <p>Proyecto académico del curso Desarrollo de Software V, Universidad Tecnológica de Panamá, Centro Regional de
+      Veraguas. El catálogo, los préstamos y los datos de contacto son ficticios.</p>
   </footer>
 </body>
+
 </html>

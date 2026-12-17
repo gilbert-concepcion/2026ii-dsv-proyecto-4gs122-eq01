@@ -1,14 +1,23 @@
 /* catalogo.js · Integrante B · catalogo.html
-   Construye la tabla «Colección General» desde data/catalogo.json.
-   Completa los TODO en orden, con la guía abierta (E02). */
+   Construye la tabla «Colección General» desde data/catalogo.json
+   y muestra la fecha de actualización del catálogo (RC2). */
 
-// TODO B1 Referencias (ya escritas)
+// Referencias del DOM
 const cuerpoCatalogo = document.querySelector("#cuerpo-catalogo");
 const estadoCatalogo = document.querySelector("#estado-catalogo");
+const fechaCatalogo = document.querySelector("#fecha-catalogo");
 
-// B2 Función auxiliar YA RESUELTA: una celda <td> con su texto y, si se indica, su atributo headers.
-//   crearCeldaLibro("Jon Duckett")                → <td>Jon Duckett</td>
-//   crearCeldaLibro(1, "lib-3 ej-sala")           → <td headers="lib-3 ej-sala">1</td>
+// Convierte una fecha ISO ("2026-12-06") en <time datetime="2026-12-06">6 dic 2026</time>
+function crearFecha(iso) {
+  const [anio, mes, dia] = iso.split("-").map(Number);
+  const meses = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+  const time = document.createElement("time");
+  time.dateTime = iso;
+  time.textContent = `${dia} ${meses[mes - 1]} ${anio}`;
+  return time;
+}
+
+// Una celda <td> con su texto y, si se indica, su atributo headers.
 function crearCeldaLibro(texto, headers) {
   const td = document.createElement("td");
   td.textContent = texto;
@@ -16,7 +25,7 @@ function crearCeldaLibro(texto, headers) {
   return td;
 }
 
-// TODO B3 crearFilaLibro(libro, numero): un <tr> igual a los del Laboratorio 3.
+// TODO B4 cargarCatalogo(): fetch, estados de carga y error, y las filas en la tabla.
 function crearFilaLibro(libro, numero) {
   const id = `lib-${numero}`;
   const fila = document.createElement("tr");
@@ -61,11 +70,20 @@ async function cargarCatalogo() {
     }
 
     const datos = await respuesta.json();
+    if (datos.actualizado && fechaCatalogo) {
+      fechaCatalogo.replaceChildren(
+        "Catálogo actualizado al ",
+        crearFecha(datos.actualizado),
+        "."
+      );
+    }
+
     const filas = datos.libros.map((libro, i) => crearFilaLibro(libro, i + 1));
     cuerpoCatalogo.replaceChildren(...filas);
     estadoCatalogo.textContent = "";
   } catch (error) {
     console.error("Catálogo:", error);
+    if (fechaCatalogo) fechaCatalogo.replaceChildren();
     estadoCatalogo.classList.add("con-error");
     estadoCatalogo.textContent = "No se pudo cargar el catálogo. ";
 
@@ -78,4 +96,4 @@ async function cargarCatalogo() {
 }
 
 // TODO B5 Quita las barras de la línea siguiente cuando cargarCatalogo esté escrita.
- cargarCatalogo();
+cargarCatalogo();
