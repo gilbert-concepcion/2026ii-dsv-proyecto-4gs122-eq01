@@ -15,12 +15,18 @@ let cuenta = null; // los datos de la cuenta, cuando lleguen
 
 // Funciones auxiliares YA RESUELTAS
 // crearFecha("2026-11-24") → <time datetime="2026-11-24">24 nov 2026</time>
-function crearFecha(iso) {
-  const time = document.createElement("time");
-  time.dateTime = iso;
-  time.textContent = new Date(`${iso}T12:00`).toLocaleDateString("es-PA", {
-    day: "numeric", month: "short", year: "numeric",
+function formatearFechaLegible(iso) {
+  return new Date(`${iso}T12:00`).toLocaleDateString("es-PA", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
   });
+}
+
+function crearFecha(iso) {
+ const time = document.createElement("time");
+  time.dateTime = iso;
+  time.textContent = formatearFechaLegible(iso);
   return time;
 }
 
@@ -110,8 +116,9 @@ cuerpoPrestamos.addEventListener("click", (evento) => {
   prestamo.renovaciones += 1;
   prestamo.devolver = sumarDias(prestamo.devolver, DIAS_POR_RENOVACION);
   pintarPrestamos();
+  const fechaLegible = formatearFechaLegible(prestamo.devolver);
   avisoRenovacion.textContent =
-    `Renovaste «${prestamo.titulo}». Nueva fecha de devolución: ${prestamo.devolver}.`;
+    `Renovaste «${prestamo.titulo}». Nueva fecha de devolución: ${fechaLegible}.`;
 });
 
 // TODO C5 cargarPrestamos()
