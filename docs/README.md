@@ -1,35 +1,46 @@
-# Laboratorio 4 — Biblioteca universitaria interactiva · Paquete base
+# Biblioteca Universitaria — Servicio de préstamo a domicilio
 
-Desarrollo de Software V · Módulo IV: Interfaces interactivas con JavaScript
+Proyecto semestral de **Desarrollo de Software V (8400)** · II Semestre 2026  
 Prof. José Peralta B. · Universidad Tecnológica de Panamá, Centro Regional de Veraguas
 
-## Cómo usar este paquete
+Aplicación web estática desarrollada con HTML5, CSS3, JavaScript nativo y archivos JSON locales para consultar el catálogo de la Colección General, revisar préstamos activos, simular renovaciones en el cliente y solicitar préstamos a domicilio.
 
-1. Creen el repositorio nuevo del equipo `2026ii-dsv-lab04-4gs12N-eqEE` y suban en `docs/` el sitio de su Laboratorio 3.
-2. Copien encima el contenido de este paquete. **Solo agrega archivos**: no reemplaza páginas ni hojas del Laboratorio 3.
-3. Hagan los cambios de HTML de abajo.
-4. Trabajen siempre con **Live Server**: `fetch` no funciona con doble clic (`file://`).
+## Enlaces del proyecto
 
-| Archivo | Qué es | Quién |
-| --- | --- | --- |
-| `menu.html` | El menú del sitio, escrito una sola vez | A |
-| `data/catalogo.json`, `data/cuenta.json` | Los datos que antes estaban escritos en las tablas | — |
-| `assets/css/lab04.css` | Estados de carga, avisos y botón Renovar | — |
-| `assets/js/menu.js` | Carga el menú en las tres páginas | A |
-| `assets/js/catalogo.js` | Tabla «Colección General» | B |
-| `assets/js/prestamos.js` | Tabla «Mis préstamos» y renovación | C |
+- Repositorio: `https://github.com/gilbert-concepcion/2026ii-dsv-proyecto-4gs122-eq01`
+- Sitio publicado: `https://gilbert-concepcion.github.io/2026ii-dsv-proyecto-4gs122-eq01/`
 
-## Cambios de HTML
+## Equipo de desarrollo (4GS122-G01)
 
-**Las tres páginas**
-- Antes de `</head>`: `<link rel="stylesheet" href="assets/css/lab04.css">` y `<script src="assets/js/menu.js" defer></script>`.
-- El `<nav>` recibe `id="menu"` y su lista queda con **un solo** enlace, a `index.html`: es el menú de respaldo.
+- `4GS122-09` — Concepción Gilbert (`https://github.com/gilbert-concepcion`): estructura base, menú compartido, página de créditos (`RC1`), estilos y documentación.
+- `4GS122-11` — Guevara Jason (`https://github.com/jason-guevara`): tabla de préstamos, lógica de renovación y fecha legible al renovar (`RC3`).
+- `4GS122-16` — Rodríguez David (`https://github.com/davidrodriguez20`): consumo del catálogo en JSON y fecha legible de actualización (`RC2`).
 
-**catalogo.html**
-- Además: `<script src="assets/js/catalogo.js" defer></script>` y `<script src="assets/js/prestamos.js" defer></script>`.
-- Bajo cada `<h2>` de las tablas, un `<p class="estado" role="status">` con `id="estado-catalogo"` y `id="estado-prestamos"`.
-- Los dos `<tbody>` quedan **vacíos**, con `id="cuerpo-catalogo"` e `id="cuerpo-prestamos"`. Se borran las filas escritas a mano (y con ellas las clases `agotado` y `limite`).
-- En la tabla de préstamos: una columna más en el `<thead>`, `<th scope="col">Renovar</th>`; en el `<tfoot>`, `colspan="5"` y la celda del total con `id="total-prestamos"`.
-- Después de la nota de préstamos: `<p id="aviso-renovacion" class="aviso" aria-live="polite"></p>`.
+## Reglas del servicio
 
-La CSP **no cambia**: `fetch` pide archivos del propio sitio y eso ya lo permite `default-src 'self'`.
+- El ejemplar `e.1` de cada título se reserva para consulta interna en sala; los ejemplares desde `e.2` en adelante están disponibles para préstamo a domicilio.
+- Cada préstamo activo permite un máximo de **3 renovaciones**, siempre que la cuenta no tenga adeudos vencidos ni multas pendientes.
+- Al recargar la página se restauran los datos iniciales porque no existe servidor de aplicación ni base de datos (los archivos JSON son estáticos y de solo lectura).
+
+## Estructura principal (`docs/`)
+
+- `index.html`: portada informativa del servicio y respaldo reglamentario.
+- `catalogo.html`: Colección General y tabla de préstamos activos con renovación en el cliente.
+- `prestamo.html`: formulario de solicitud con validación nativa.
+- `creditos.html`: equipo de desarrollo, datos del proyecto y fuentes/licencias.
+- `menu.html`: navegación compartida cargada mediante `fetch` y `DOMParser`.
+- `data/catalogo.json` y `data/cuenta.json`: datos ficticios del catálogo y la cuenta.
+- `assets/`: hojas de estilo (`css/`), scripts (`js/`), fuente local con licencia (`fonts/`) e imágenes (`img/`).
+
+## Cómo abrirlo en local
+
+El sitio usa `fetch` para cargar `menu.html` y los archivos de `data/`, por lo que debe abrirse mediante un servidor HTTP local (no con doble clic en `file://`):
+
+- **Con Live Server (VS Code)**: abre `docs/index.html` y pulsa **Go Live**.
+- **Con Python**: desde la carpeta `docs/`, ejecuta:
+
+```bash
+python -m http.server 8000
+```
+
+Luego abre `http://localhost:8000` en el navegador.
