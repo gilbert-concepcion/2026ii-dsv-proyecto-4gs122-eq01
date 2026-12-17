@@ -363,3 +363,28 @@ body > footer a {
     scroll-behavior: smooth;
   }
 }
+
+/* ---------------------------------------------------------------------
+   11. Tarjetas del equipo (RC1 · creditos.html)
+   --------------------------------------------------------------------- */
+.tarjetas-equipo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--e3);
+  margin-block: var(--e3);
+}
+
+.tarjeta-integrante {
+  padding: var(--e3);
+  background-color: var(--superficie);
+  color: var(--tinta);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+}
+
+body > footer address {
+  max-width: 72rem;
+  margin: 0 auto var(--e2);
+  font-style: normal;
+}
+
